@@ -2,6 +2,10 @@
 
 A Connect IQ watch face for the fenix 9 Pro 51mm, built and checked with mj (monkeyjump), a headless watch simulator. Before changing it, read the monkeyjump skill: `skills/monkeyjump/SKILL.md` in the folder `mj version` prints.
 
+Read the installed SDK's watch face guidelines and AMOLED FAQ before changing the dial or diagnosing display behaviour. Find the SDK with `mj doctor`. Start at `doc/docs/User_Experience_Guidelines/Watch_Faces.html` and `doc/docs/Connect_IQ_FAQ/How_Do_I_Make_a_Watch_Face_for_AMOLED_Products.html`.
+
+Garmin calls `onEnterSleep()` when the face enters low power. It does not signal bedtime. Check the fēnix 9 manual for Sleep Focus settings and `doc/Toybox/UserProfile/Profile.html` for scheduled sleep and wake times.
+
 A black AMOLED dial with an engraved gold chapter ring and Roman numerals, ivory hands with an open hour hand that lets the city show through, a seconds needle, day and date, and the battery percentage. A golden city sits in the upper third:
 
 - Turquoise windows go dark in groups of 10% as the battery drains, from the outer walls in to the pyramid door.
