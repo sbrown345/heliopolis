@@ -2,6 +2,10 @@
 
 A black OLED analog face for the fēnix 9 Pro 51 mm. The golden city above the hands doubles as a power gauge.
 
+**[Watch the city change with the battery and time of day (MP4)](docs/city.mp4)**
+
+This recording from [monkeyjump](https://github.com/sbrown345/monkeyjump) cycles through simulated readings. Follow the charging lights up the pyramid, watch the red ember pulse at 7%, then look for lightning above the countdown before the face switches to amber digits.
+
 ![Daylight](docs/day.png) ![Low power](docs/low.png)
 
 Both views show the number of alarms set on the watch beside a bell. The windows go dark as the battery drains. Below 10% a red ember remains. Charging sends light up the pyramid. Stars follow Garmin's sunrise and sunset times, with 18:00 to 06:00 local time as the fallback. In low power mode the city and hands give way to large amber filament digits above the weekday, date, month and battery percentage. The percentage turns red below 10%. The time follows the watch’s 12-hour or 24-hour setting and shifts position each minute. In 12-hour mode both views mark AM or PM: after the date while awake, above the digits in low power. Midnight reads 12 AM and noon 12 PM. The 24-hour setting shows no marker. Fine dark scan lines move through the filaments to give each pixel a rest. This is the always-on view whenever the face goes idle. Garmin controls when the display turns off.
