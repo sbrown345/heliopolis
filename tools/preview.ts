@@ -3,6 +3,7 @@ import { strict as assert } from "node:assert";
 
 const mj = resolve(process.env.MJ_ROOT ?? "../monkeyjump");
 const { Session } = await import(mj + "/src/session.ts");
+const { makeMoment } = await import(mj + "/src/toybox/system.ts");
 const { MFloat } = await import(mj + "/src/vm/values.ts");
 const { resolvePath } = await import(mj + "/src/sim/debug.ts");
 const prg = process.argv[2] ?? "bin/release/Heliopolis.prg";
@@ -62,6 +63,16 @@ function preview(name: string, { battery, hour, charging = false, inbox = false,
     });
     vm.defNative(iterator, "next", (_vm, list) => list.nat < labels.length ? item(100 + list.nat++) : null);
     vm.defNative(api, "getComplication", (_vm, _self, args) => item(args[0].nat));
+    const profile = vm.nativeModule("Toybox.UserProfile");
+    const getProfile = profile.members.get(vm.idOf("getProfile")).native;
+    let bedtime: number | null = null;
+    let wake: number | null = null;
+    vm.defNative(profile, "getProfile", (...args: unknown[]) => {
+        const result = getProfile(...args);
+        vm.setMember(result, vm.idOf("upcomingSleepTime"), bedtime === null ? null : makeMoment(vm, bedtime));
+        vm.setMember(result, vm.idOf("upcomingWakeTime"), wake === null ? null : makeMoment(vm, wake));
+        return result;
+    });
     session.start();
     session.run("wait 300ms");
     assert.equal(sim.crash, null, JSON.stringify(sim.crash));
@@ -99,6 +110,31 @@ function preview(name: string, { battery, hour, charging = false, inbox = false,
         check("remainingSeconds", timer - 3);
         session.run("suspend 325s; wait 200ms");
         check("remainingSeconds", 0);
+    }
+    if (name === "day" || name === "morning") {
+        const at = (day: number, hour: number, minute = 0) => Date.UTC(2026, 11, day, hour, minute) / 1000;
+        function checkDial(time: number, filament: boolean, label: string) {
+            sim.epochS = time - Math.floor(sim.nowMs() / 1000);
+            session.run("call view.onEnterSleep; wait 200ms");
+            const reference = sim.screenshot().px.slice();
+            session.run("call view.onExitSleep; wait 300ms");
+            assert.equal(sim.crash, null, JSON.stringify(sim.crash));
+            const actual = sim.screenshot().px;
+            assert.equal(reference.every((pixel: number, i: number) => pixel === actual[i]), filament, label);
+        }
+        bedtime = at(15, 22, 30);
+        wake = at(16, 7);
+        checkDial(at(15, 22, 29), false, "before bedtime");
+        bedtime = at(16, 23);
+        checkDial(at(15, 22, 30), true, "filament on wrist raise at bedtime");
+        checkDial(at(16, 0), true, "midnight");
+        session.shot("out/scheduled-" + name + ".png");
+        checkDial(at(16, 6, 59), true, "before wake");
+        wake = at(17, 8);
+        checkDial(at(16, 7), false, "scheduled wake");
+        wake = null;
+        checkDial(at(16, 8), false, "missing wake time");
+        bedtime = null;
     }
 }
 function previewText(session: InstanceType<typeof Session>): string | null {
