@@ -16,7 +16,7 @@ A black AMOLED dial with an engraved gold chapter ring and Roman numerals, ivory
 - A running timer shows as a receding arc on the rim, with the time left above the date.
 - In 12-hour mode, AM or PM follows the date while awake and sits above the filament digits in sleep.
 - An unread companion complication push may carry a one-line preview under the hub while awake. A running timer takes its place.
-- In sleep, display amber filament digits above the date and battery. Run the preview with --sweep to check both clock formats and OLED pixel coverage across a full day.
+- In low power and during scheduled sleep hours, display amber filament digits above the date and battery. Run the preview with --sweep to check both clock formats and OLED pixel coverage across a full day.
 
 ## Code
 
@@ -27,7 +27,7 @@ A black AMOLED dial with an engraved gold chapter ring and Roman numerals, ivory
 ## Build and look
 
 - Debug build: `mj build . --typecheck 3`. Release build: `mj build . --release --typecheck 3` (uses `release.jungle`, writes `bin/release/Heliopolis.prg`).
-- Use the Bun preview commands in README.md for both PRGs. They supply the companion complications and drive sleep and wake explicitly. Plain `mj run` also works and shows the face without a companion app.
+- Use the Bun preview commands in README.md for both PRGs. They supply the companion complications and sleep schedules, and drive sleep and wake explicitly. Plain `mj run` also works and shows the face without a companion app.
 
 ## Limits
 

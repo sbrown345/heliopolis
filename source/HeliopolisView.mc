@@ -4,6 +4,7 @@ import Toybox.Math;
 import Toybox.System;
 import Toybox.Time;
 import Toybox.Time.Gregorian;
+import Toybox.UserProfile;
 import Toybox.WatchUi;
 
 const IVORY = 0xF4EAD5;
@@ -52,6 +53,8 @@ class HeliopolisView extends WatchUi.WatchFace {
     var mBattery as Float = 0.0;
     var mCharging as Boolean = false;
     var mSleep as Boolean = false;
+    var mScheduleMinute as Number = -1;
+    var mScheduledSleep as Boolean = false;
     var mW as Number = 0;
     var mH as Number = 0;
     var mCx as Number = 0;
@@ -140,7 +143,22 @@ class HeliopolisView extends WatchUi.WatchFace {
 
     function onExitSleep() as Void {
         mSleep = false;
+        mScheduleMinute = -1;
         WatchUi.requestUpdate();
+    }
+
+    function inSleepSchedule(minute as Number) as Boolean {
+        if (minute != mScheduleMinute) {
+            mScheduleMinute = minute;
+            mScheduledSleep = false;
+            var profile = UserProfile.getProfile();
+            if (profile has :upcomingSleepTime && profile has :upcomingWakeTime) {
+                var bedtime = profile.upcomingSleepTime;
+                var wake = profile.upcomingWakeTime;
+                mScheduledSleep = bedtime != null && wake != null && wake.value() < bedtime.value();
+            }
+        }
+        return mScheduledSleep;
     }
 
     function onUpdate(dc as Graphics.Dc) as Void {
@@ -150,7 +168,7 @@ class HeliopolisView extends WatchUi.WatchFace {
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
         dc.clear();
 
-        if (mSleep) {
+        if (mSleep || inSleepSchedule(clock.hour * 60 + clock.min)) {
             drawSleep(dc, clock.hour, clock.min);
             return;
         }
