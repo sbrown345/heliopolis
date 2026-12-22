@@ -23,7 +23,7 @@ A black AMOLED dial with an engraved gold chapter ring and Roman numerals, ivory
 ## Build and look
 
 - Debug build: `mj build . --typecheck 3`. Release build: `mj build . --release --typecheck 3` (uses `release.jungle`, writes `bin/release/Heliopolis.prg`).
-- Use the Bun preview commands in README.md for both PRGs. They supply the missing complication calls and drive sleep and wake explicitly. Plain mj run lacks these APIs.
+- Use the Bun preview commands in README.md for both PRGs. They supply the companion complications and drive sleep and wake explicitly. Plain `mj run` also works and shows the face without a companion app.
 
 ## Limits
 

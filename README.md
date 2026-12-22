@@ -28,7 +28,7 @@ bun tools/preview.ts bin/release/Heliopolis.prg
 bun tools/preview.ts bin/release/Heliopolis.prg --sweep
 ```
 
-The preview runs the compiled watch face in mj. It supplies test battery readings and a small in-memory implementation of the Garmin complication calls that mj lacks. It checks the state and writes images to `out/`. `--sweep` also runs a full day of the low power view in both clock formats. It checks that 12 AM and 12 PM differ, that only the 12-hour run marks AM or PM, and that no pixel stays lit longer than four minutes or the lit area passes 10%. The images above use simulated inputs. Sleep and wake callbacks are invoked explicitly. This does not test the watch's always-on power budget or Garmin's delivery of private complications.
+The preview runs the compiled watch face in mj. It supplies test battery readings and stands in for the Garmin complication calls, so it can add the optional companion complications described below. It checks the state and writes images to `out/`. `--sweep` also runs a full day of the low power view in both clock formats. It checks that 12 AM and 12 PM differ, that only the 12-hour run marks AM or PM, and that no pixel stays lit longer than four minutes or the lit area passes 10%. The images above use simulated inputs. Sleep and wake callbacks are invoked explicitly. This does not test the watch's always-on power budget or Garmin's delivery of private complications.
 
 ## Optional companion complications
 
