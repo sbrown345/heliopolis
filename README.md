@@ -30,6 +30,10 @@ bun tools/preview.ts bin/release/Heliopolis.prg --sweep
 
 The preview runs the compiled watch face in mj. It supplies test battery readings and stands in for the Garmin complication calls, so it can add the optional companion complications described below. It checks the state and writes images to `out/`. `--sweep` also runs a full day of the low power view in both clock formats. It checks that 12 AM and 12 PM differ, that only the 12-hour run marks AM or PM, and that no pixel stays lit longer than four minutes or the lit area passes 10%. The images above use simulated inputs. Sleep and wake callbacks are invoked explicitly. This does not test the watch's always-on power budget or Garmin's delivery of private complications.
 
+## See how it works
+
+Run `bun "$MJ_ROOT/src/cli.ts" web . out/heliopolis.html --build --debug`, open the page and press **DevTools**. **City** pulls the picture apart into its layers and says what switches each one on. **Battery** shows the charge that lights each window and each turn of the coil. **Sleep** shows how the amber digits are drawn and why they move every minute.
+
 ## Optional companion complications
 
 The face works by itself. It also polls every five minutes for four optional [private complications](https://developer.garmin.com/connect-iq/articles/core-topics/Complications.html) published by any companion app signed with the same Connect IQ developer key (`source/CityStatus.mc`):
