@@ -88,9 +88,7 @@ class HeliopolisView extends WatchUi.WatchFace {
         var second = [-0.24, 0.011, 0.93, 0.0035, 0.93, -0.0035, -0.24, -0.011] as Array<Float>;
         mHandShapes = [];
         mHandPts = [];
-        addHand(halo(hour, 0.013));
         addHand(hour);
-        addHand([0.05, 0.006, 0.42, 0.003, 0.42, -0.003, 0.05, -0.006] as Array<Float>);
         addHand(halo(minute, 0.012));
         addHand(minute);
         addHand([0.06, 0.005, 0.74, 0.0025, 0.74, -0.0025, 0.06, -0.005] as Array<Float>);
@@ -771,6 +769,16 @@ class HeliopolisView extends WatchUi.WatchFace {
         return pts;
     }
 
+    function outline(dc as Graphics.Dc, pts as Array<Graphics.Point2D>, pen as Number) as Void {
+        dc.setPenWidth((pen * mS + 0.5).toNumber());
+        var a = pts[pts.size() - 1];
+        for (var k = 0; k < pts.size(); k++) {
+            var b = pts[k];
+            dc.drawLine(a[0], a[1], b[0], b[1]);
+            a = b;
+        }
+    }
+
     function drawHands(dc as Graphics.Dc, hourAngle as Decimal, minuteAngle as Decimal, secondAngle as Decimal) as Void {
         var hs = Math.sin(hourAngle);
         var hc = Math.cos(hourAngle);
@@ -779,26 +787,28 @@ class HeliopolisView extends WatchUi.WatchFace {
         var ss = Math.sin(secondAngle);
         var sc = Math.cos(secondAngle);
 
+        // The hour hand is open so that the city shows through it.
+        var hour = hand(0, hs, hc);
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
-        dc.fillPolygon(hand(0, hs, hc));
+        outline(dc, hour, 9);
         dc.setColor(IVORY, Graphics.COLOR_TRANSPARENT);
-        dc.fillPolygon(hand(1, hs, hc));
-        dc.setColor(GOLD_MID, Graphics.COLOR_TRANSPARENT);
-        dc.fillPolygon(hand(2, hs, hc));
+        outline(dc, hour, 5);
+        dc.fillPolygon(hour.slice(4, 7));
+        dc.fillPolygon([hour[0], hour[1], hour[9], hour[10]]);
 
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
-        dc.fillPolygon(hand(3, ms, mc));
+        dc.fillPolygon(hand(1, ms, mc));
         dc.setColor(IVORY, Graphics.COLOR_TRANSPARENT);
-        dc.fillPolygon(hand(4, ms, mc));
+        dc.fillPolygon(hand(2, ms, mc));
         dc.setColor(GOLD_MID, Graphics.COLOR_TRANSPARENT);
-        dc.fillPolygon(hand(5, ms, mc));
+        dc.fillPolygon(hand(3, ms, mc));
 
         var tail = -0.17 * mR;
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
-        dc.fillPolygon(hand(6, ss, sc));
+        dc.fillPolygon(hand(4, ss, sc));
         dc.fillCircle(mCx + tail * ss, mCy - tail * sc, mR * 0.04);
         dc.setColor(IVORY, Graphics.COLOR_TRANSPARENT);
-        dc.fillPolygon(hand(7, ss, sc));
+        dc.fillPolygon(hand(5, ss, sc));
         dc.fillCircle(mCx + tail * ss, mCy - tail * sc, mR * 0.03);
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
         dc.fillCircle(mCx + tail * ss, mCy - tail * sc, mR * 0.014);

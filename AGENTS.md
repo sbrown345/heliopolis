@@ -2,7 +2,7 @@
 
 A Connect IQ watch face for the fenix 9 Pro 51mm, built and checked with mj (monkeyjump), a headless watch simulator. Before changing it, read the monkeyjump skill: `skills/monkeyjump/SKILL.md` in the folder `mj version` prints.
 
-A black AMOLED dial with an engraved gold chapter ring and Roman numerals, ivory leaf hands and a seconds needle, day and date, and the battery percentage. A golden city sits in the upper third:
+A black AMOLED dial with an engraved gold chapter ring and Roman numerals, ivory hands with an open hour hand that lets the city show through, a seconds needle, day and date, and the battery percentage. A golden city sits in the upper third:
 
 - Turquoise windows go dark in groups of 10% as the battery drains, from the outer walls in to the pyramid door.
 - A turquoise spiral winds up the pyramid as far as the charge goes. A star lights the apex at 100%.
