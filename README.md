@@ -51,4 +51,6 @@ The face works by itself. It also polls every five minutes for four optional [pr
 | `Companion Duration` | Original timer length in seconds |
 | `Companion Preview` | Optional one-line preview (at most 48 characters, shown under the hub while awake when no timer is running) |
 
+Touch and hold the face to open the companion app. Without one, a hold does nothing.
+
 The face computes time left from the deadline and displays a visual countdown only; it cannot read Garmin's built-in timers or next alarm time.

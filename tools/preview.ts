@@ -73,12 +73,19 @@ function preview(name: string, { battery, hour, charging = false, inbox = false,
         vm.setMember(result, vm.idOf("upcomingWakeTime"), wake === null ? null : makeMoment(vm, wake));
         return result;
     });
+    const opened: number[] = [];
+    vm.defNative(api, "exitTo", (_vm, _self, args) => {
+        opened.push(args[0].nat);
+        return null;
+    });
     session.start();
     session.run("wait 300ms");
     assert.equal(sim.crash, null, JSON.stringify(sim.crash));
     const check = (variable: string, expected: number | boolean) => {
         session.run("expect view.mStatus." + variable + " == " + expected);
     };
+    sim.invoke(sim.views.at(-1).delegate, "onPress", [null]);
+    assert.deepEqual(opened, labels.length ? [100] : [], "Holding the face opens the companion app, when there is one");
     check("night", name === "fallback" ? false : hour < 7 || hour >= 17);
     check("reply", inbox);
     check("remainingSeconds", timer);

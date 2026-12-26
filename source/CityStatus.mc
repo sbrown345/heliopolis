@@ -28,6 +28,10 @@ class CityStatus {
         }
     }
 
+    function companion() as Complications.Id? {
+        return inboxId;
+    }
+
     private function value(id as Complications.Id?) as Object? {
         if (id != null) {
             try {

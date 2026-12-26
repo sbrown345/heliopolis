@@ -16,6 +16,7 @@ A black AMOLED dial with an engraved gold chapter ring and Roman numerals, ivory
 - A running timer shows as a receding arc on the rim, with the time left above the date.
 - In 12-hour mode, AM or PM follows the date while awake and sits above the filament digits in sleep.
 - An unread companion complication push may carry a one-line preview under the hub while awake. A running timer takes its place.
+- Touch and hold opens the companion app through its `Companion Inbox` complication.
 - In low power and during scheduled sleep hours, display amber filament digits above the date and battery. Run the preview with --sweep to check both clock formats and OLED pixel coverage across a full day.
 
 ## Code
